@@ -10,7 +10,14 @@
 
 ## Tujuan Pembelajaran
 
-TODO
+Dengan mengikuti dan mengerjakan sesi *hands-on* ini, peserta ajar diharapkan
+dapat:
+
+- Mengetahui layanan-layanan AWS: Elastic Beanstalk (EBS), CodePipeline,
+  CodeDeploy.
+- Mengetahui konsep Continuous Integration (CI) dan Continuous Deployment (CD).
+- Menerapkan CI/CD pada sebuah aplikasi Web sederhana dengan menggunakan
+  layanan-layanan AWS.
 
 ## Pengantar
 
