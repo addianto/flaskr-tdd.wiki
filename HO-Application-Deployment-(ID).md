@@ -6,6 +6,9 @@
 
 1. [Tujuan Pembelajaran](#tujuan-pembelajaran)
 1. [Pengantar](#pengantar)
+1. [Prasyarat](#prasyarat)
+1. [Persiapan Awal Kode Sumber](#persiapan-awal-kode-sumber)
+1. [Drag-n-Drop Deployment di AWS Elastic Beanstalk](#drag-n-drop-deployment-di-aws-elastic-beanstalk)
 1. [Checklist Pembelajaran](#checklist-pembelajaran)
 
 ## Tujuan Pembelajaran
@@ -48,14 +51,80 @@ dengan kode sumber terbuka bebas (_open-source_).
 
 ## Prasyarat
 
-Sebelum
+Sebelum memulai _hands-on_ ini, ada beberapa hal yang perlu kamu persiapkan
+terlebih dahulu:
 
-## _Drag-n-Drop Deployment_
+- Punya akun [GitHub](https://github.com) dan tidak asing dengan penggunaan
+  `git`.
+  - Jika kamu masih asing dengan [`git`](https://en.wikipedia.org/wiki/Git),
+  atau [_version control_](https://en.wikipedia.org/wiki/Version_control)
+  secara umum, pengajar sarankan kamu langsung mempraktikan beberapa perintah
+  dasar `git`. Laman [Learn Git di situs Atlassian](https://www.atlassian.com/git)
+  dapat menjadi acuan untuk bahan bacaan sekaligus latihan pengoperasian `git`.
+- Pasang Python minimal versi 3.6 dan pastikan kamu bisa memanggil perintah
+  `python` dan `pip` dalam _shell_ (Windows: `cmd`; Unix-based: `bash`) di
+  sistem operasi yang kamu gunakan.
+
+Jika sudah merasa siap, silakan lanjut ke bagian awal dari _hands-on_, yaitu
+menyiapkan kode sumber yang akan di-_deploy_.
+
+## Persiapan Awal Kode Sumber
+
+Pada sesi _hands-on_ ini, kamu akan melakukan _deploy_ sebuah aplikasi Web
+sederhana bernama Flaskr. Aplikasi ini merupakan sebuah contoh _microblog_
+seperti Twitter. Fiturnya hanyalah membuat pesan singkat dan mempublikasikannya
+secara daring (_online_). Kode sumber Flaskr dapat dilihat pada _branch_
+`fga-handson` di repositori GitHub [addianto/flaskr-tdd](https://github.com/addianto/flaskr-tdd/tree/fga-handson).
+
+> Catatan: Contoh repositori di atas merupakan pengembangan lebih lanjut dari
+> [tutorial resmi penggunaan _framework_ Flask](https://github.com/pallets/flask/tree/1.0.2/examples/tutorial).
+> dengan penerapan TDD yang diambil dari repositori [mjhea0/flaskr-tdd](https://github.com/mjhea0/flaskr-tdd)
+> dan modifikasi kode sumber agar sesuai dengan konvensi _platform_ di AWS
+> Elastic Beanstalk.
+
+Langkah-langkah latihan yang perlu kamu lakukan adalah sebagai berikut:
+
+1. Buat salinan (_fork_) dari repositori [addianto/flaskr-tdd](https://github.com/addianto/flaskr-tdd/tree/fga-handson)
+   ke akun GitHub milikmu. Kamu akan memiliki salinan kode sumber Flaskr
+   tersimpan di repositori GitHub milikmu.
+1. Lihat laman repositori kode sumber Flaskr yang telah disalin ke akun GitHub
+   kamu, lalu tekan tombol **Clone or download** dan salin tautan URL _clone_
+   yang muncul.
+1. Buka _shell_ lalu panggil perintah `git clone` untuk membuat salinan
+   kode sumber Flaskr dari repositori GitHub milikmu ke suatu lokasi di komputer
+   pribadi.
+1. Masuk ke dalam folder yang menyimpan hasil pemanggilan perintah `git clone`.
+   Kemudian di dalam folder tersebut, atur supaya _branch_ aktif di repositori
+   lokal mengacu ke _branch_ `fga-handson` menggunakan perintah `git checkout`.
+
+   > Tips: Dua langkah terakhir dapat dilakukan hanya dengan satu kali
+   > pemanggilan perintah `git`, yaitu: `git clone -b fga-handson URL_REPOSITORI`.
+   > Perintah tersebut akan membuat salinan repositori Git dari `URL_REPOSITORI`,
+   > lalu otomatis membuat _branch_ aktif di salinan lokal menunjuk ke _branch_
+   > `fga-handson`.
+
+Sekarang kamu sudah memiliki salinan kode sumber Flaskr. Langkah selanjutnya
+adalah membuat [_application source bundle_](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/applications-sourcebundle.html)
+yang akan diunggah ke AWS Elastic Beanstalk. _Bundle_ adalah sebuah berkas
+arsip yang mengandung kode sumber beserta konfigurasi aplikasi. Pembuatannya
+cukup mudah, yaitu melalui pemanggilan perintah `git archive`. Contoh:
+
+```bash
+$ git archive -v -o flaskr-tdd-source.zip --format=zip HEAD
+```
+
+Contoh pemanggilan di atas akan membuat sebuah berkas ZIP baru bernama `flaskr-tdd-source.zip`
+yang mengandung berkas-berkas **versi terkini** dalam repositori Git lokal
+yang sedang dibuka oleh _shell_. Jika sudah membuat _bundle_, kamu sudah siap
+untuk mencoba _deploy_ melalui AWS Elastic Beanstalk. Silakan lanjut ke
+instruksi selanjutnya.
+
+## Drag-n-Drop Deployment di AWS Elastic Beanstalk
 
 _Drag-n-drop deployment_ adalah istilah yang penulis karang untuk menggambarkan
-secara singkat mekanisme _deployment_ sederhana yang ditawarkan di Elastic
-Beanstalk, yaitu dengan mengunggah berkas arsip yang mengandung keseluruhan kode
-sumber aplikasi Web melalui _browser_.
+secara singkat mekanisme _deployment_ sederhana yang ditawarkan di AWS Elastic
+Beanstalk, yaitu dengan mengunggah _bundle_ yang mengandung keseluruhan kode
+sumber aplikasi melalui _browser_.
 
 1. Buka laman [Elastic Beanstalk Management](https://ap-southeast-1.console.aws.amazon.com/elasticbeanstalk/home)
    dan tekan tombol _**Create New Application**_ yang terletak di pojok kanan
@@ -115,6 +184,8 @@ sumber aplikasi Web melalui _browser_.
    Elastic Beanstalk.
 
    ![Cuplikan tampilan aplikasi Web setelah _deploy_](images/beanstalk_running_flaskr.png)
+
+
 
 ## *Checklist* Pembelajaran
 
