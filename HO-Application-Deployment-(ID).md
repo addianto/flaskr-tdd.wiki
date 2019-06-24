@@ -1,43 +1,54 @@
 # Hands-on: Application Deployment (ID)
 
-> Deploying a Web app to AWS Elastic Beanstalk
+> Deploying a Web app on AWS Elastic Beanstalk.
 
 ## Daftar Isi
 
-- [Tujuan Pembelajaran](#tujuan-pembelajaran)
-- [Pengantar](#pengantar)
-- [_Checklist_ Pembelajaran](#checklist-pembelajaran)
+1. [Tujuan Pembelajaran](#tujuan-pembelajaran)
+1. [Pengantar](#pengantar)
+1. [Checklist Pembelajaran](#checklist-pembelajaran)
 
 ## Tujuan Pembelajaran
 
-Dengan mengikuti dan mengerjakan sesi _hands-on_ ini, peserta ajar diharapkan
-dapat:
+Dengan mengikuti dan mengerjakan sesi _hands-on_ ini, kamu diharapkan dapat:
 
-- Mengetahui layanan-layanan AWS: Elastic Beanstalk, CodePipeline, CodeDeploy.
-- Mengetahui konsep Continuous Integration (CI) dan Continuous Deployment (CD).
-- Menerapkan CI/CD pada sebuah aplikasi Web sederhana dengan menggunakan
-  layanan-layanan AWS.
+- Mengetahui layanan AWS Elastic Beanstalk.
+- Mengoperasikan antarmuka laman manajemen AWS Elastic Beanstalk.
+- Menyiapkan _environment_ aplikasi Web di AWS Elastic Beanstalk.
+- Melakukan _deploy_ aplikasi Web melalui AWS Elastic Beanstalk.
 
 ## Pengantar
 
-> Scratchpad
->
-> - PaaS-style: given server/environment, developers create code that matches
->   with a platform
-> - AWS services to realize PaaS: Elastic Beanstalk
-> - Automation: CI/CD
-
-PaaS sudah menyediakan infrastruktur untuk .... Tim pengembang mendapatkan
-sebuah _platform_ dan harus mengembangkan aplikasi sesuai dengan konvensi atau
-aturan yang ditetapkan oleh rancangan _platform_ tersebut.
+AWS Elastic Beanstalk adalah salah satu layanan model PaaS yang ditawarkan oleh
+Amazon untuk mempermudah proses _deployment_ aplikasi dan layanan Web di
+infrastruktur _cloud_ milik Amazon. Pengguna layanan _cloud_ dapat menyajikan
+aplikasi dan layanan Web mereka tanpa harus menyiapkan infrastrukturnya (misal:
+VM, _load balancer_, _database_, CDN) terlebih dahulu. Penyedia layanan _cloud_
+telah menyediakan sebuah _platform_ lengkap dengan kebutuhan-kebutuhan yang umum
+diperlukan sebuah aplikasi dan layanan Web. Dengan kemudahan tersebut,
+akan ada aturan atau konvensi yang perlu diikuti oleh pengguna supaya aplikasi
+dan layanan Web mereka dapat berjalan di _platform_ penyedia layanan.
 
 > Contoh: Pada penyedia layanan PaaS [Heroku](https://www.heroku.com), salah
 > satu konvensi yang ditetapkan oleh penyedia layanan agar kode aplikasi Web
 > dapat dibangun (_build_) dan berjalan di Heroku adalah ketersediaan berkas
 > `Procfile` di _root_ folder kode sumber yang diunggah.
 
-Dalam sesi _hands-on_ ini, kamu akan dibimbing untuk melakukan _deployment_
-sebuah aplikasi Web sederhana menggunakan layanan-layanan terkait di AWS.
+AWS Elastic Beanstalk cukup fleksibel dalam menyediakan _platform_ kepada
+pengguna. Pengguna tidak dibatasi oleh _platform_ yang telah ditawarkan, namun
+juga diberikan kemampuan untuk mengubah konfigurasi hingga melakukan kustomisasi
+_platform_ agar lebih sesuai dengan kebutuhan aplikasi dan layanan Web yang akan
+disajikan. Tidak hanya itu, AWS Elastic Beanstalk juga dapat diintegrasikan
+dengan layanan CI/CD yang ditawarkan Amazon seperti AWS CodeBuild dan
+CodePipeline.
+
+Dalam sesi _hands-on_ ini, kamu sebagai pengguna akan mencoba langsung bagaimana
+menggunakan AWS Elastic Beanstalk untuk _deploy_ sebuah aplikasi Web sederhana
+dengan kode sumber terbuka bebas (_open-source_).
+
+## Prasyarat
+
+Sebelum
 
 ## _Drag-n-Drop Deployment_
 
